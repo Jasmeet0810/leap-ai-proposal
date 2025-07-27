@@ -1,0 +1,18 @@
+[
+  {
+    "solution": "LED Wall",
+    "keywords": ["led", "wall", "video display", "screen"],
+    "hardware": ["LED Panels", "Mounting Frames"],
+    "software": ["Display Controller"],
+    "services": ["Installation", "Maintenance"],
+    "basePrice": 10000
+  },
+  {
+    "solution": "Hologram",
+    "keywords": ["hologram", "3D projection"],
+    "hardware": ["Holographic Display Unit"],
+    "software": ["HoloSync"],
+    "services": ["3D Modeling", "Installation"],
+    "basePrice": 15000
+  }
+]
