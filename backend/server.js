@@ -1,20 +1,35 @@
+const path = require('node:path');
 const express = require('express');
-const cors = require('cors');
-const { findMatchingSolution } = require('./matcher');
+const { findSolutions } = require('./matcher');
 const { buildProposal } = require('./proposalBuilder');
 
 const app = express();
-app.use(cors());
-app.use(express.json());
+app.use(express.json({ limit: '20kb' }));
 
 app.post('/api/generate', (req, res) => {
-  const { inquiry, clientName = "Client" } = req.body;
-  const solution = findMatchingSolution(inquiry);
-
-  if (!solution) return res.status(404).send('No matching solution found.');
-
-  const proposal = buildProposal(clientName, inquiry, solution);
-  res.send(proposal);
+  const { inquiry, clientName } = req.body ?? {};
+  if (typeof inquiry !== 'string' || !inquiry.trim()) {
+    return res.status(400).json({ error: 'Describe what the client needs.' });
+  }
+  const found = findSolutions(inquiry);
+  if (!found.length) {
+    return res.status(404).json({
+      error: 'Nothing matches yet. Mention an LED wall, a hologram, a kiosk or VR.',
+    });
+  }
+  const name = typeof clientName === 'string' && clientName.trim() ? clientName.trim() : 'Client';
+  res.json(buildProposal(name.slice(0, 80), inquiry.trim(), found));
 });
 
-app.listen(5000, () => console.log('Server running on http://localhost:5000'));
+app.use((error, req, res, next) => {
+  if (res.headersSent) return next(error);
+  res.status(error.status ?? 500).json({ error: 'That request could not be read.' });
+});
+app.use(express.static(path.join(__dirname, '../frontend/dist')));
+
+if (require.main === module) {
+  const port = process.env.PORT ?? 5000;
+  app.listen(port, () => console.log(`Open http://localhost:${port}`));
+}
+
+module.exports = app;

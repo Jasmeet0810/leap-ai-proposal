@@ -1,24 +1,11 @@
-function buildProposal(clientName, inquiry, solution) {
-  return `
-# Proposal for ${clientName}
-
-## Solution: ${solution.solution}
-
-### Hardware:
-${solution.hardware.join(', ')}
-
-### Software:
-${solution.software.join(', ')}
-
-### Services:
-${solution.services.join(', ')}
-
-### Total Estimated Price: $${solution.basePrice}
-
----
-
-_This proposal was auto-generated based on the inquiry: "${inquiry}"_
-`;
+/** The numbers live here, on the server, so the page only shows them. */
+function buildProposal(clientName, inquiry, solutions) {
+  return {
+    clientName,
+    inquiry,
+    solutions: solutions.map(({ keywords, ...rest }) => rest),
+    total: solutions.reduce((sum, item) => sum + item.basePrice, 0),
+  };
 }
 
 module.exports = { buildProposal };

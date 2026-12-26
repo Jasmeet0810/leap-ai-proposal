@@ -1,18 +1,34 @@
 [
   {
     "solution": "LED Wall",
-    "keywords": ["led", "wall", "video display", "screen"],
-    "hardware": ["LED Panels", "Mounting Frames"],
-    "software": ["Display Controller"],
-    "services": ["Installation", "Maintenance"],
+    "keywords": ["led wall", "led screen", "led display", "video wall", "video display", "big screen", "stage screen"],
+    "hardware": ["LED panels", "Mounting frames"],
+    "software": ["Display controller"],
+    "services": ["Installation", "On-site support"],
     "basePrice": 10000
   },
   {
     "solution": "Hologram",
-    "keywords": ["hologram", "3D projection"],
-    "hardware": ["Holographic Display Unit"],
-    "software": ["HoloSync"],
-    "services": ["3D Modeling", "Installation"],
+    "keywords": ["hologram", "holographic", "3d projection", "3d display"],
+    "hardware": ["Holographic display unit"],
+    "software": ["Hologram player"],
+    "services": ["3D modelling", "Installation"],
     "basePrice": 15000
+  },
+  {
+    "solution": "Touchscreen Kiosk",
+    "keywords": ["kiosk", "touchscreen", "touch screen", "self check in", "check in", "interactive screen", "wayfinding"],
+    "hardware": ["Touchscreen kiosk", "Floor stand"],
+    "software": ["Kiosk app"],
+    "services": ["Content setup", "Delivery and installation"],
+    "basePrice": 6000
+  },
+  {
+    "solution": "VR Experience",
+    "keywords": ["vr", "virtual reality", "headset", "virtual tour", "360 tour"],
+    "hardware": ["VR headsets", "Demo computer"],
+    "software": ["Custom VR scene"],
+    "services": ["3D modelling", "On-site host"],
+    "basePrice": 12000
   }
 ]
